@@ -1,7 +1,11 @@
 # X10302 proprietary file manifest; path is relative to the source vendor root.
 # Format: profile|path|sha256-or-link:target|source-version-or-commit
 # Stock source: MEDION X10302, Android 7.0, firmware X1030X_20170427_V2.5.
-# Android 8.1 donor: Lenovo K4fpr Oreo vendor tree, commit e499d187cb2a5c15f99c16551b5f8f2bc6ad9c1e.
+# Android 8.1 donor: Lenovo K4 Note (k5fpr), mohancm/android_vendor_lenovo_k5fpr.
+# Source URL: https://github.com/mohancm/android_vendor_lenovo_k5fpr
+# Pinned donor commit: e499d187cb2a5c15f99c16551b5f8f2bc6ad9c1e.
+# All 40 lenovo-k5fpr-o81 entries were hash-matched on the working RAM boot.
+# MEDION stock entries are archived reference inputs, not selected GPU libraries.
 
 stock|vendor/lib/egl/libGLES_mali.so|7515fc4eb74de9995d3b6c250b3da1ce2b54a0116d4b9d194ff671da645ded05|X1030X_20170427_V2.5
 stock|vendor/lib/hw/gralloc.mt6753.so|8369f68eb3bd2e20c85e065911a137778af80a8e9766b2ddda7ac8e98032278b|X1030X_20170427_V2.5
