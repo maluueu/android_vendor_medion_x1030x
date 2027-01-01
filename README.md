@@ -5,21 +5,29 @@ Note (k5fpr), Android 8.1. All 40 files come from
 [mohancm/android_vendor_lenovo_k5fpr](https://github.com/mohancm/android_vendor_lenovo_k5fpr)
 at revision `e499d187cb2a5c15f99c16551b5f8f2bc6ad9c1e`.
 
-The device tree owns `proprietary-files.txt` (standard SHA-1 pins),
-`extract-files.sh` and `setup-makefiles.sh`. The latter generates this vendor
-repo's makefiles using LineageOS 15.1 `extract_utils`. Files live at
-`proprietary/vendor/...`; there is one selected set and no build-time profile.
+The active build keeps those 40 Lenovo files at `proprietary/vendor/...`.
 `blob-provenance.json` retains donor revision and per-file SHA-256 hashes.
-Historical MEDION inputs are recorded separately in
-`proprietary-files-stock-reference.txt` and Git history, never selected by the build.
+
+The full MEDION Android 7.0 stock `/vendor` baseline from
+`X1030X_20170427_V2.5` is also imported at `proprietary/stock/vendor/...` using
+658 SHA-1-pinned entries in `device/medion/x1030x/proprietary-files-stock.txt`.
+That archive is not referenced by the generated `x1030x-vendor.mk`; the active
+Lenovo GPU stack is unchanged. The separate namespace preserves the complete
+stock source while we select Wi-Fi, radio, lights and other device files.
 
 From the Android root:
 
 ```sh
 python3 vendor/medion/x1030x/verify-blobs.py
+python3 vendor/medion/x1030x/verify-stock-blobs.py
 bash device/medion/x1030x/extract-files.sh /path/to/donor-checkout
 bash device/medion/x1030x/setup-makefiles.sh
 ```
+
+To recreate the stock archive, use read-only `debugfs` to extract `/vendor`
+from the local stock `system.ext4`, then run
+`device/medion/x1030x/extract-stock-files.sh /path/to/debugfs/root`. Its output
+stays outside the active build list.
 
 The 2027-01-01 RAM-boot audit matched every selected file on the running tablet
 to the recorded hashes, including both Mali libraries, both gralloc HALs, both HWC HALs,
