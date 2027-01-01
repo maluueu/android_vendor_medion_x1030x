@@ -5,31 +5,30 @@ Note (k5fpr), Android 8.1. All 40 files come from
 [mohancm/android_vendor_lenovo_k5fpr](https://github.com/mohancm/android_vendor_lenovo_k5fpr)
 at revision `e499d187cb2a5c15f99c16551b5f8f2bc6ad9c1e`.
 
-The active build keeps those 40 Lenovo files at `proprietary/vendor/...`.
-`blob-provenance.json` retains donor revision and per-file SHA-256 hashes.
-
-The full MEDION Android 7.0 stock `/vendor` baseline from
-`X1030X_20170427_V2.5` is also imported at `proprietary/stock/vendor/...` using
-658 SHA-1-pinned entries in `device/medion/x1030x/proprietary-files-stock.txt`.
-That archive is not referenced by the generated `x1030x-vendor.mk`; the active
-Lenovo GPU stack is unchanged. The separate namespace preserves the complete
-stock source while we select Wi-Fi, radio, lights and other device files.
+The vendor tree contains the full MEDION Android 7.0 stock `/vendor` baseline
+from `X1030X_20170427_V2.5` plus 40 selected Lenovo graphics files. The single
+`device/medion/x1030x/proprietary-files.txt` manifest records every active path
+and SHA-1 pin, including the Lenovo graphics entries that override matching
+stock paths. The Lineage extractor preserves an existing blob when its hash
+matches the manifest, so extracting the stock baseline does not replace the
+working Lenovo GPU stack. Source and revision for those 40 files are recorded
+above; the manifest is the only file-hash source of truth.
 
 From the Android root:
 
 ```sh
 python3 vendor/medion/x1030x/verify-blobs.py
-python3 vendor/medion/x1030x/verify-stock-blobs.py
-bash device/medion/x1030x/extract-files.sh /path/to/donor-checkout
+bash device/medion/x1030x/extract-files.sh /path/to/stock-debugfs-root
 bash device/medion/x1030x/setup-makefiles.sh
 ```
 
-To recreate the stock archive, use read-only `debugfs` to extract `/vendor`
-from the local stock `system.ext4`, then run
-`device/medion/x1030x/extract-stock-files.sh /path/to/debugfs/root`. Its output
-stays outside the active build list.
+Use read-only `debugfs` to extract `/vendor` from the local stock `system.ext4`
+to create the source directory passed to `extract-files.sh`. To refresh donor
+graphics from a different local source, make sure the pinned donor blobs are
+already present in `proprietary/vendor`; matching SHA-1 files are preserved by
+extract-utils.
 
-The 2027-01-01 RAM-boot audit matched every selected file on the running tablet
+The 2027-01-01 RAM-boot audit matched every selected GPU file on the running tablet
 to the recorded hashes, including both Mali libraries, both gralloc HALs, both HWC HALs,
 `libion_mtk`, `libm4u`, `libged`, and GUI/UI extensions. AOSP `libion`, graphics
 HIDL adapters and the device tree's source-built shims are additional build
