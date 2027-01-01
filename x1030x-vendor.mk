@@ -1,6 +1,6 @@
 # MEDION X10302 vendor files.
 X1030X_VENDOR_PATH := vendor/medion/x1030x
-X1030X_GRAPHICS_STACK ?= stock
+X1030X_GRAPHICS_STACK ?= lenovo-k5fpr-o81
 
 ifeq ($(X1030X_GRAPHICS_STACK),lenovo-k5fpr-o81)
 X1030X_GRAPHICS_FILES := \
