@@ -1,5 +1,7 @@
 # MEDION X10302 vendor files
 
-Stock files are from the signed MEDION Android 7.0 firmware `X1030X_20170427_V2.5` and are hash-verified by `extract-files.sh`.
+The default graphics stack is the hash-pinned stock Android 7.0 set from `X1030X_20170427_V2.5`.
 
-The second commit removes the unused stock vendor partition contents and retains the 43 files in the stock gralloc, HWC, Mali GLES, and recursive ELF dependency closure.
+The third commit adds an optional Android 8.1 graphics stack from the Lenovo K4fpr Oreo vendor tree, pinned to commit `e499d187cb2a5c15f99c16551b5f8f2bc6ad9c1e`. Its Mali GLES, gralloc, HWC, and recursive vendor-side ELF dependency closure is selected by setting `X1030X_GRAPHICS_STACK := lenovo-k5fpr-o81` in the device product configuration. The source manifest records and verifies every SHA-256.
+
+`extract-files.sh` verifies the stock manifest against the MEDION system image. `import-files.sh lenovo-k5fpr-o81 /path/to/android_vendor_lenovo_k5fpr` verifies the donor stack against its pinned hashes.
